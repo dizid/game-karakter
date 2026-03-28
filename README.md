@@ -1,5 +1,24 @@
-# Vue 3 + TypeScript + Vite
+# NEON GRID
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A lights-out style puzzle game built with Vue 3, TypeScript, and Tailwind CSS 4.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+**Live:** https://neon-grid-puzzle.netlify.app
+
+## Game
+
+Click nodes to toggle their state and match the target pattern. 15 levels with 4 node types (Normal, Amplifier, Shield, Pulse) across 4x4 to 6x6 grids.
+
+## Tech Stack
+
+- Vue 3 + TypeScript
+- Tailwind CSS 4
+- Vite
+- Netlify
+
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```
