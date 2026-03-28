@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00fff5;
+  --color-neon-pink: #ff00e5;
+  --color-neon-green: #39ff14;
+  --color-neon-orange: #ff6600;
+  --color-neon-purple: #bf00ff;
+  --color-neon-blue: #0080ff;
+  --color-neon-red: #ff3333;
+
+  --color-grid-bg: #0a0a1a;
+  --color-grid-line: #1a1a3a;
+  --color-node-off: #1a1a2e;
+  --color-node-on: #00fff5;
+
+  --color-surface: #0f0f23;
+  --color-surface-light: #1a1a3a;
+  --color-surface-lighter: #2a2a4a;
+
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Base styles */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--color-grid-bg);
+  color: white;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Neon text glow utility */
+.neon-text {
+  text-shadow:
+    0 0 7px var(--color-neon-cyan),
+    0 0 10px var(--color-neon-cyan),
+    0 0 21px var(--color-neon-cyan),
+    0 0 42px var(--color-neon-cyan);
+}
+
+.neon-text-pink {
+  text-shadow:
+    0 0 7px var(--color-neon-pink),
+    0 0 10px var(--color-neon-pink),
+    0 0 21px var(--color-neon-pink);
+}
+
+.neon-text-green {
+  text-shadow:
+    0 0 7px var(--color-neon-green),
+    0 0 10px var(--color-neon-green),
+    0 0 21px var(--color-neon-green);
+}
+
+/* Glass morphism panel */
+.glass {
+  background: rgba(15, 15, 35, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+/* Neon button base */
+.neon-btn {
+  position: relative;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neon-cyan);
+  background: transparent;
+  border: 2px solid var(--color-neon-cyan);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.neon-btn:hover {
+  background: rgba(0, 255, 245, 0.1);
+  box-shadow:
+    0 0 10px rgba(0, 255, 245, 0.3),
+    inset 0 0 10px rgba(0, 255, 245, 0.1);
+}
+
+.neon-btn:active {
+  transform: scale(0.97);
+}
+
+.neon-btn--pink {
+  color: var(--color-neon-pink);
+  border-color: var(--color-neon-pink);
+}
+
+.neon-btn--pink:hover {
+  background: rgba(255, 0, 229, 0.1);
+  box-shadow:
+    0 0 10px rgba(255, 0, 229, 0.3),
+    inset 0 0 10px rgba(255, 0, 229, 0.1);
+}
+
+.neon-btn--small {
+  padding: 10px 12px;
+  font-size: 0.7rem;
+  min-height: 44px;
+}
+
+/* Node styles */
+.game-node {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--color-grid-line);
+  background: var(--color-node-off);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-node:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.game-node:active {
+  transform: scale(0.88);
+  transition: transform 0.05s ease;
+}
+
+/* Node type colors when ON — high contrast for mobile/sunlight */
+.game-node--on.game-node--normal {
+  background: rgba(0, 255, 245, 0.3);
+  border-color: var(--color-neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 255, 245, 0.4), inset 0 0 8px rgba(0, 255, 245, 0.2);
+}
+
+.game-node--on.game-node--amplifier {
+  background: rgba(255, 102, 0, 0.3);
+  border-color: var(--color-neon-orange);
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.4), inset 0 0 8px rgba(255, 102, 0, 0.2);
+}
+
+.game-node--on.game-node--shield {
+  background: rgba(191, 0, 255, 0.3);
+  border-color: var(--color-neon-purple);
+  box-shadow: 0 0 12px rgba(191, 0, 255, 0.4), inset 0 0 8px rgba(191, 0, 255, 0.2);
+}
+
+.game-node--on.game-node--pulse {
+  background: rgba(57, 255, 20, 0.3);
+  border-color: var(--color-neon-green);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.4), inset 0 0 8px rgba(57, 255, 20, 0.2);
+}
+
+/* Target node styles — high contrast, no symbols */
+.game-node--target {
+  font-size: 0;
+  border-radius: 4px;
+}
+
+.game-node--target.game-node--on.game-node--normal {
+  background: rgba(0, 255, 245, 0.6);
+  border-color: var(--color-neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 245, 0.5);
+}
+
+.game-node--target.game-node--on.game-node--amplifier {
+  background: rgba(255, 102, 0, 0.6);
+  border-color: var(--color-neon-orange);
+  box-shadow: 0 0 8px rgba(255, 102, 0, 0.5);
+}
+
+.game-node--target.game-node--on.game-node--shield {
+  background: rgba(191, 0, 255, 0.6);
+  border-color: var(--color-neon-purple);
+  box-shadow: 0 0 8px rgba(191, 0, 255, 0.5);
+}
+
+.game-node--target.game-node--on.game-node--pulse {
+  background: rgba(57, 255, 20, 0.6);
+  border-color: var(--color-neon-green);
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+.game-node--target.game-node--off {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  border-style: dashed;
+}
+
+/* Shield active indicator — visible on mobile */
+.game-node--shield-active {
+  border-style: double;
+  border-width: 4px;
+  border-color: var(--color-neon-purple);
+  box-shadow: 0 0 12px rgba(191, 0, 255, 0.5), inset 0 0 12px rgba(191, 0, 255, 0.3);
+}
+
+/* Cascade flash animation */
+@keyframes node-flash {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(2.5); }
+  100% { filter: brightness(1); }
+}
+
+.node-flash {
+  animation: node-flash 0.2s ease;
+}
+
+/* Pulse animation for amplifier nodes */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.4); }
+  100% { box-shadow: 0 0 0 8px rgba(255, 102, 0, 0); }
+}
+
+.game-node--on.game-node--amplifier {
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+/* Star rating */
+.star {
+  color: #333;
+  font-size: 1.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.star--filled {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+/* Level complete overlay */
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-enter {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Background grid pattern */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(26, 26, 58, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 26, 58, 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-grid-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-light);
+  border-radius: 3px;
+}
+
+/* Victory celebration — grid nodes pulse out */
+@keyframes victory-node {
+  0% { transform: scale(1); filter: brightness(1); }
+  30% { transform: scale(1.15); filter: brightness(2); }
+  60% { transform: scale(0.95); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); opacity: 0.6; }
+}
+
+.victory-grid .game-node {
+  animation: victory-node 0.6s ease-out forwards;
+}
+
+/* Stagger victory animation per node */
+.victory-grid .game-node:nth-child(1) { animation-delay: 0ms; }
+.victory-grid .game-node:nth-child(2) { animation-delay: 40ms; }
+.victory-grid .game-node:nth-child(3) { animation-delay: 80ms; }
+.victory-grid .game-node:nth-child(4) { animation-delay: 120ms; }
+.victory-grid .game-node:nth-child(5) { animation-delay: 160ms; }
+.victory-grid .game-node:nth-child(6) { animation-delay: 200ms; }
+.victory-grid .game-node:nth-child(7) { animation-delay: 240ms; }
+.victory-grid .game-node:nth-child(8) { animation-delay: 280ms; }
+.victory-grid .game-node:nth-child(9) { animation-delay: 320ms; }
+.victory-grid .game-node:nth-child(10) { animation-delay: 360ms; }
+.victory-grid .game-node:nth-child(11) { animation-delay: 400ms; }
+.victory-grid .game-node:nth-child(12) { animation-delay: 440ms; }
+.victory-grid .game-node:nth-child(13) { animation-delay: 480ms; }
+.victory-grid .game-node:nth-child(14) { animation-delay: 520ms; }
+.victory-grid .game-node:nth-child(15) { animation-delay: 560ms; }
+.victory-grid .game-node:nth-child(16) { animation-delay: 600ms; }
+.victory-grid .game-node:nth-child(17) { animation-delay: 640ms; }
+.victory-grid .game-node:nth-child(18) { animation-delay: 680ms; }
+.victory-grid .game-node:nth-child(19) { animation-delay: 720ms; }
+.victory-grid .game-node:nth-child(20) { animation-delay: 760ms; }
+.victory-grid .game-node:nth-child(21) { animation-delay: 800ms; }
+.victory-grid .game-node:nth-child(22) { animation-delay: 840ms; }
+.victory-grid .game-node:nth-child(23) { animation-delay: 880ms; }
+.victory-grid .game-node:nth-child(24) { animation-delay: 920ms; }
+.victory-grid .game-node:nth-child(25) { animation-delay: 960ms; }
+.victory-grid .game-node:nth-child(n+26) { animation-delay: 1000ms; }
+
+/* Star reveal animation */
+@keyframes star-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.star--filled {
+  animation: star-pop 0.4s ease-out backwards;
+}
+
+.star--filled:nth-child(1) { animation-delay: 0.3s; }
+.star--filled:nth-child(2) { animation-delay: 0.5s; }
+.star--filled:nth-child(3) { animation-delay: 0.7s; }
+
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
