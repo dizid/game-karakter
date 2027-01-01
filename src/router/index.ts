@@ -23,6 +23,8 @@ const router = createRouter({
       name: 'help',
       component: () => import('../pages/HelpPage.vue'),
     },
+    // Unknown URLs used to render an empty page
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
 
